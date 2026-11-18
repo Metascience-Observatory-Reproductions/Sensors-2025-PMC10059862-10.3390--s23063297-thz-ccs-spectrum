@@ -12,6 +12,10 @@
 Bjørn Hübschmann Mølvig, Thorsten Bæk, Jie Ji, Peter Bøggild, Simon Jappe Lange, Peter Uhd Jepsen, "Terahertz Cross-Correlation Spectroscopy and Imaging of Large-Area Graphene", *Sensors* 2023, 23(6), 3297.
 DOI: [10.3390/s23063297](https://doi.org/10.3390/s23063297) · Europe PMC: [PMC10059862](https://europepmc.org/article/PMC/PMC10059862)
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Table or Dataset
 
 Figure 4 (page 6 of the PDF, right panel) plots the amplitude spectra of two instruments against frequency (0–2.5 THz): a commercial THz time-domain system (black, 380 markers) and the authors' cross-correlation device (red, 177 markers, 0–1.755 THz). The figure is an embedded vector graphic, so the plotted marker positions can be read from the PDF; `extract_figure.py` does this and converts them to dB with the figure's own gridlines. There is no table or spreadsheet behind it (the data availability statement says: "Data underlying the results presented in this paper are not publicly available at this time but may be obtained from the authors upon reasonable request.").
@@ -163,7 +167,3 @@ cd rngdetect_replay_kit && python replay.py
 ```
 
 **Funding stated** (Funding statement). "We acknowledge partial support from the Independent Research Fund Denmark (project 9040-00360B, ULTRA-TED), the Innovation Fund Denmark (project TRIM), and DTU Elektro."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
