@@ -49,6 +49,10 @@ largest |difference| in dB: 5.96e-10
 30 of 30 values reproduced (Figure 4 right, red CCS spectrum, points 147-176, tolerance 1e-08 dB)
 ```
 
+![Figure 4 rendered from the article PDF, with the 30 generated values drawn as blue rings on the red CCS markers between 1.466 and 1.755 THz; the lower panel zooms in on 1.30-1.85 THz and marks the 1.461 THz Nyquist frequency of the red time trace](figure4_overlay.png)
+
+*Figure 4 as rendered from the article PDF, with the 30 generated values overlaid as blue rings. The lower panel enlarges 1.30–1.85 THz; the dashed line is the Nyquist frequency of the red time trace (1.461 THz). Each ring is placed from the generator output and the figure's own axis gridlines, and lands within 1e-8 pixels of the plotted marker. Made by `python overlay_figure4.py`.*
+
 ## Published vs generated values
 
 "Published" is the marker position drawn in the PDF, expressed in dB (and in the figure's own y coordinate), as read by `extract_figure.py`. Rows are built from `compare.csv`; all 30 rows are there.
@@ -152,6 +156,7 @@ cover the rest of the reproduction.
 | `extract_figure.py` | reads the marker coordinates out of the article PDF (needs `pymupdf` and the PDF in `sources/`) |
 | `replay.py` | regenerates the 30 values with NumPy, writes `compare.csv`, exits non-zero on any mismatch |
 | `checks.py` | the supporting observations above |
+| `overlay_figure4.py`, `figure4_overlay.png` | renders Figure 4 from the PDF and overlays the generated points (needs `pymupdf`, `matplotlib` and the PDF in `sources/`) |
 | `compare.csv` | published, generated and difference for each of the 30 values |
 | `screen/` | figure coordinates fed to `rngdetect screen` and its output (`screen/out/`) |
 | `requirements.txt` | `numpy` |
