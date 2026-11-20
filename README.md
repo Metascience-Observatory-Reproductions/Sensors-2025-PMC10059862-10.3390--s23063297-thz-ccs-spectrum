@@ -71,6 +71,18 @@ largest |difference| in dB: 5.96e-10
 <tr><td>176</td><td>1.7551</td><td>1.186777</td><td>1.186777</td><td>-7.32e-11</td><td>70.092537</td><td>70.092537</td></tr>
 </table>
 
+## Figure overlays
+
+Red ring: a published point that `replay.py` reproduces. Black `+`: the generated value, at the point's own frequency (x position). Grey ring: any other point of the figure that `extract_figure.py` read out of the PDF (`python make_overlays.py`).
+
+![Figure 4: 30 of 1451 points reproduced](overlays/figure_4_overlay.png)
+
+Figure 4 of Mølvig et al. 2023 (CC BY 4.0), with markers added.
+
+![Figure 4, red CCS spectrum, points 147-176 (close-up): 30 points reproduced](overlays/figure_4_zoom_ccs_block.png)
+
+Close-up of Figure 4 (right panel, 1.47-1.76 THz) of Mølvig et al. 2023 (CC BY 4.0), with markers added.
+
 ## Supporting observations (`python checks.py`)
 
 1. **The spectrum is the FFT of the plotted trace, up to Nyquist.** The red time trace in the left panel has 293 samples at 0.3423 ps (span 100.28 ps). The spectrum's frequency step, 9.972 GHz, equals 1/(100.28 ps). For bins 1–146, the plotted dB equals 20·log10|rfft(trace)| plus a constant 4.2512 dB, with a largest deviation of 2.1e-6 dB. No window is needed to get this match.
@@ -157,6 +169,7 @@ cover the rest of the reproduction.
 | `replay.py` | regenerates the 30 values with NumPy, writes `compare.csv`, exits non-zero on any mismatch |
 | `checks.py` | the supporting observations above |
 | `overlay_figure4.py`, `figure4_overlay.png` | renders Figure 4 from the PDF and overlays the generated points (needs `pymupdf`, `matplotlib` and the PDF in `sources/`) |
+| `make_overlays.py`, `overlays/` | draws the reproduced points on Figure 4 as rendered from the article PDF: red rings on the published points, black `+` at the generated values, grey rings on the other points (needs `pymupdf`, `matplotlib`, `numpy` and the PDF in `sources/`; run `replay.py` first) |
 | `compare.csv` | published, generated and difference for each of the 30 values |
 | `screen/` | figure coordinates fed to `rngdetect screen` and its output (`screen/out/`) |
 | `requirements.txt` | `numpy` |
@@ -168,6 +181,7 @@ cover the rest of the reproduction.
 pip install -r requirements.txt
 python replay.py
 python checks.py
+python make_overlays.py
 cd rngdetect_replay_kit && python replay.py
 ```
 
